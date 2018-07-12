@@ -68,7 +68,7 @@ The supporting kernel code (wasm.js) can do minimal operations like allocate hea
 The following are not supported currently (some of these might not be possible to support in wasm)
 
 - timer, interrupts
-- Concurrency
+- Parallelism
 
 
 ```
