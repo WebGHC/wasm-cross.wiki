@@ -35,7 +35,9 @@ There is a need to create a proper "kernel" support for running the runtime in J
 
   So there is a need to do this communication between the different threads. We are thinking to implement this as a special character device in `browserfs` (like `/dev/jsaddle`) with support of doing system calls to do read, write and get status.
 
-Currently @ElvishJerricco is implementing this in TypeScript (https://github.com/WebGHC/webabi/tree/typescript-kernel-reorg). This one is independent of the code size issue, there is a lot to be done. So contributions are very much appreciated here.
+Currently @ElvishJerricco is implementing this in TypeScript (https://github.com/WebGHC/webabi/tree/typescript-kernel-reorg).
+
+**This work is independent of the code size issue and there is a lot to be done. So contributions are very much appreciated here.**
 
 ### Create jsaddle-wasm
 
