@@ -5,13 +5,25 @@ Refer https://developer.mozilla.org/en-US/docs/WebAssembly for WebAssembly overv
 
 ## Execution environment
 
-- Discuss Main thread, worker thread.
+- Main thread
 
-- Communication with JavaScript through import/export APIs
+  This can do all the DOM operations.
 
-  - Modules - currently linker combines everything to a single monolithic module
+  The `jsaddle` JS code run on the main thread and it communicates with WebWorker thread using message passing with channel (https://developer.mozilla.org/en-US/docs/Web/API/Channel_Messaging_API/Using_channel_messaging)
   
-  - Argument - 
+- WebWorker thread.
+
+  The `wasm` code (kernel + haskell runtime) runs on a WebWorker thread. The functionality available in these threads are limited (https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Functions_and_classes_available_to_workers), therefore one cannot execute arbitrary JS in them.
+
+
+- Communication between Wasm and JavaScript
+
+  - Through syscall import/export APIs 
+
+    The kernel APIs like `syscall` are implemented in the `webabi` JS code, and they are imported in the wasm code.
+    Using these `syscall` APIs all the communication between wasm and JS can be implemented by reading and writing to unix style devices.
+
+    We have currently chosen this approach over importing arbitrary user-defined JS APIs.
 
 ## Memory
 
